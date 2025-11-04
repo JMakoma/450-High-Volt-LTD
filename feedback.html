@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Feedback - 450 High Volt LTD</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+    .feedback-card{max-width:760px;margin:40px auto;padding:30px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="feedback-card">
+        <h3 class="text-primary">We'd love to hear from you</h3>
+        <p>Please tell us about your experience. The form below will open your email so you can send the feedback directly to our team.</p>
+        <form id="feedback-form">
+          <div class="mb-3">
+            <label class="form-label">Your name</label>
+            <input class="form-control" id="fb-name" placeholder="Optional">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Your email</label>
+            <input class="form-control" id="fb-email" type="email" placeholder="Optional">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" id="fb-message" rows="6" required></textarea>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Send Feedback</button>
+            <a href="index.html" class="btn btn-outline-secondary">Back to home</a>
+          </div>
+        </form>
+        <div id="feedback-thanks" style="display:none;margin-top:16px;" class="alert alert-success">Thank you! Your email should open. If it didn't, copy your message and email it to <strong>450highvolt@gmail.com</strong>.</div>
+      </div>
+    </div>
+
+    <script>
+      // On submit, open mailto: link with subject/body so user can send feedback via their email client
+      document.getElementById('feedback-form').addEventListener('submit', function(e){
+        e.preventDefault();
+        var name = document.getElementById('fb-name').value.trim();
+        var email = document.getElementById('fb-email').value.trim();
+        var msg = document.getElementById('fb-message').value.trim();
+        var to = '450highvolt@gmail.com';
+        var subject = encodeURIComponent('Website Feedback');
+        var bodyParts = [];
+        if(name) bodyParts.push('Name: ' + name);
+        if(email) bodyParts.push('Email: ' + email);
+        bodyParts.push('\nMessage:\n' + msg);
+        var body = encodeURIComponent(bodyParts.join('\n\n'));
+        // Open mail client
+        window.location.href = 'mailto:' + to + '?subject=' + subject + '&body=' + body;
+        // show a small confirmation (in case client didn't block)
+        document.getElementById('feedback-thanks').style.display = 'block';
+      });
+    </script>
+  </body>
+</html>
